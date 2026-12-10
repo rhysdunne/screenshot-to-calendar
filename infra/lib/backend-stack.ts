@@ -135,7 +135,7 @@ export class BackendStack extends Stack {
         functionName: `s2c-${name.toLowerCase()}-${stage}`,
         entry: path.join(backendDir, 'src', 'handlers', entryFile),
         handler: handlerExport,
-        runtime: lambda.Runtime.NODEJS_22_X,
+        runtime: lambda.Runtime.NODEJS_24_X,
         architecture: lambda.Architecture.ARM_64,
         memorySize: opts.memory ?? 512,
         timeout: Duration.seconds(opts.timeout ?? 15),
@@ -149,7 +149,7 @@ export class BackendStack extends Stack {
         projectRoot: backendDir,
         bundling: {
           format: OutputFormat.ESM,
-          target: 'node22',
+          target: 'node24',
           sourceMap: true,
           mainFields: ['module', 'main'],
           // ESM bundles still pull CJS deps that call require():

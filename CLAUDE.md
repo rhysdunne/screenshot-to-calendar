@@ -40,7 +40,7 @@ for the port map).
 | `docs/` | Setup guides, architecture, CI/CD, privacy policy, ToS, ADRs (`decisions/`). `design-semantic-search.md` is a parked design: not built and not planned. |
 | `scripts/` | Labelled operator commands: `secrets.sh` (Keychain and Parameter Store secrets), `allowlist.sh` (who may create an account), `sessions.sh` (sign users out). The header of each script documents its usage. |
 | `justfile` | Labelled local entry points that copy what CI does. `just --list` shows them. When a workflow changes, change the matching recipe in the same PR. |
-| `.tool-versions` | The Node major (`nodejs 22`) for CI and local tools. It moves together with the Lambda runtime and `@types/node` (see the Node invariant below). |
+| `.tool-versions` | The Node major (`nodejs 24`) for CI and local tools. It moves together with the Lambda runtime and `@types/node` (see the Node invariant below). |
 | `SHIPPING.md` | The ordered first-deploy runbook (Google → AWS → deploy → baseline eval → TestFlight). Completed in July 2026 and kept for reproduction. |
 
 ## Commands
@@ -119,7 +119,7 @@ cd evals   && npm run eval -- --models claude-haiku-4-5,claude-sonnet-5-5 --data
   (`/s2c/{stage}/signup-allowlist`) is a plain String beside them, managed with
   `scripts/allowlist.sh`.
 - **Node version**: `.tool-versions`, the Lambda runtime and esbuild target in
-  `infra/lib/backend-stack.ts` (`NODEJS_22_X`, `node22`), and `@types/node` in all four
+  `infra/lib/backend-stack.ts` (`NODEJS_24_X`, `node24`), and `@types/node` in all four
   `package.json` files move together, in one PR. Otherwise CI and local runs can use
   Node APIs that production does not have. Bump only after AWS offers the new major as
   a Lambda runtime. Steps: `docs/ci-cd.md`.

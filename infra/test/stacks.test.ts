@@ -105,9 +105,9 @@ describe('BackendStack', () => {
     expect(keys).toContain('GET /v1/health');
   });
 
-  it('runs Lambdas on Node 22 / arm64 with the stage env', () => {
+  it('runs Lambdas on Node 24 / arm64 with the stage env', () => {
     backend.hasResourceProperties('AWS::Lambda::Function', {
-      Runtime: 'nodejs22.x',
+      Runtime: 'nodejs24.x',
       Architectures: ['arm64'],
       Environment: {
         Variables: {
