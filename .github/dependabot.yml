@@ -37,7 +37,7 @@ updates:
       # a typescript-eslint release supports the new major.
       - dependency-name: typescript
         update-types: ["version-update:semver-major"]
-      # @types/node follows the Lambda runtime (NODEJS_22_X in
+      # @types/node follows the Lambda runtime (NODEJS_24_X in
       # infra/lib/backend-stack.ts) and .tool-versions. Bump all three
       # together by hand (docs/ci-cd.md).
       - dependency-name: "@types/node"

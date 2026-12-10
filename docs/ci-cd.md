@@ -183,16 +183,25 @@ run, so a new XcodeGen release can change the generated project without a PR.
 Cloud workflow's Environment setting. Pinning both keeps the `ios-build` PR check
 and the release archive on one toolchain. Bumping is a deliberate, paired act.
 
-**Node.** [`.tool-versions`](../.tool-versions) holds the Node major (`nodejs 22`)
+**Node.** [`.tool-versions`](../.tool-versions) holds the Node major (`nodejs 24`)
 once. Every `actions/setup-node` step reads it through `node-version-file`, and
 mise or asdf read it locally. Production runs on the Lambda runtime, so these
 must move together, in one PR:
 
 1. `.tool-versions` (CI and local Node).
-2. `lambda.Runtime.NODEJS_22_X` and the esbuild `target: 'node22'` in
+2. `lambda.Runtime.NODEJS_24_X` and the esbuild `target: 'node24'` in
    [`infra/lib/backend-stack.ts`](../infra/lib/backend-stack.ts).
 3. `@types/node` in all four `package.json` files
    (`npm install --save-dev @types/node@^<major>` in each package), so code
    cannot type-check against Node APIs the Lambda runtime lacks.
+4. The `Runtime` assertion in
+   [`infra/test/stacks.test.ts`](../infra/test/stacks.test.ts).
 
 Bump to a new major only once AWS offers it as a Lambda runtime.
+
+AWS sends an AWS Health email when a runtime nears end of support. The projected
+dates for Node.js 24 on Lambda: end of support 30 April 2028, no new functions
+from 1 June 2028, no function updates from 1 July 2028. The last date is the
+hard one, because after it a deploy that changes a Lambda function fails. Check the
+[Lambda runtimes page](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html)
+for the current schedule.
